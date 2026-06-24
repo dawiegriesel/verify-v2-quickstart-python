@@ -16,11 +16,19 @@ Simple phone verification with Python, Flask, and Twilio Verify.
 
 Implementations in other languages: [.NET](https://github.com/TwilioDevEd/verify-v2-quickstart-csharp) | [Java](https://github.com/TwilioDevEd/verify-v2-quickstart-java)  | [Ruby](https://github.com/TwilioDevEd/verify-v2-quickstart-rails)    | [PHP](https://github.com/TwilioDevEd/verify-v2-quickstart-php) | [Node](https://github.com/TwilioDevEd/verify-v2-quickstart-node)
 
-<!--
 ### How it works
 
-**TODO: Describe how it works**
--->
+This application implements a registration flow that authenticates users with their phone number using [Twilio Verify](https://www.twilio.com/docs/verify). The app is built with [Flask](https://flask.palletsprojects.com/) and stores users in a local SQLite database.
+
+The flow works as follows:
+
+1. **Register** — A new user submits a username, password, and phone number on the registration page (`/auth/register`). The password is hashed before being stored, and a verification code is sent to the provided phone number via the channel the user selected (SMS, voice call, or WhatsApp). This is handled by `start_verification`, which calls the Twilio Verify API.
+
+2. **Verify** — The user is redirected to the verification page (`/auth/verify`), where they enter the code they received. The submitted code is checked against the Twilio Verify API by `check_verification`. If the code is approved, the user's record is marked as verified in the database.
+
+3. **Login** — Once verified, the user logs in (`/auth/login`) with their username and password. On success, their user id is stored in the session.
+
+4. **Secret content** — Authenticated users can access protected pages guarded by the `login_required` decorator. Anonymous users are redirected to the login page.
 
 ## Set up
 
